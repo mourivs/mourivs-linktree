@@ -1,0 +1,370 @@
+  <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@mourivs.mp4</title>
+  <meta name="description" content="Dev Full Stack &amp; AI Video Production. Vídeos 3D cinematográficos com IA para marcas e criadores." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="mourivs.mp4" />
+  <meta property="og:description" content="Dev Full Stack · AI Video Production · Vídeos 3D com IA para marcas e criadores." />
+  <meta property="og:image" content="assets/images/og-image.png" />
+  <meta property="og:url" content="https://mourivs.github.io/linktree/" />
+  <meta property="og:type" content="website" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="mourivs.mp4" />
+  <meta name="twitter:description" content="Dev Full Stack · AI Video Production" />
+  <meta name="twitter:image" content="assets/images/og-image.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="portfolio.css" />
+</head>
+<body class="body--locked">
+
+  <!-- ════════════════════════════════════════
+       PRELOADER — ponto pulsando 1s
+  ═════════════════════════════════════════ -->
+  <div id="preloader" aria-hidden="true">
+    <div class="preloader__dot"></div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       CURSOR CUSTOMIZADO
+  ═════════════════════════════════════════ -->
+  <div id="cursor" aria-hidden="true">
+    <div class="cursor__ring">
+      <span class="cursor__label"></span>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       CANVAS DE PARTÍCULAS — fixo, atrás de tudo
+  ═════════════════════════════════════════ -->
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+  <!-- ════════════════════════════════════════
+       SEÇÃO 1 · ENTRADA
+       Fullscreen fixo, desaparece ao clicar ENTRAR
+  ═════════════════════════════════════════ -->
+  <section id="entrance" class="entrance" aria-label="Tela de entrada">
+    <div class="entrance__video-wrap">
+      <video
+        id="entrance-video"
+        class="entrance__video"
+        autoplay loop muted playsinline
+      >
+        <!-- Firefly wireframe sphere -->
+        <source src="assets/video/entrada.mp4" type="video/mp4" />
+        <source src="assets/video/loop.mp4"    type="video/mp4" />
+      </video>
+      <!-- Exibido pelo JS se vídeo falhar -->
+      <div class="entrance__fallback" aria-hidden="true"></div>
+      <div class="entrance__overlay"  aria-hidden="true"></div>
+    </div>
+
+    <div class="entrance__content">
+      <h1
+        id="scramble-title"
+        class="entrance__name"
+        data-text="mourivs.mp4"
+        aria-label="mourivs.mp4"
+      >mourivs.mp4</h1>
+      <p class="entrance__tagline">Dev Full Stack · AI Video Production</p>
+      <button id="enter-btn" class="entrance__btn" aria-label="Entrar no site">
+        ENTRAR
+      </button>
+    </div>
+
+    <!-- Credenciais — aparecem após o scramble (delay 400ms), somem ao rolar -->
+    <p class="credentials-line" id="credentials-line" aria-hidden="true">
+      1.6M+ alcance orgânico · AI Video · Dev Full Stack
+    </p>
+
+    <!-- Indicador de scroll — aparece após o scramble, some ao rolar -->
+    <div class="scroll-indicator" id="scroll-indicator" aria-hidden="true">
+      <span class="scroll-indicator__line"></span>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       SEÇÃO 2 · PORTAIS
+       3 cards lado a lado — revelados após ENTRAR
+  ═════════════════════════════════════════ -->
+  <section id="portals" class="portals" aria-label="Portais de navegação">
+    <div class="portals__grid">
+
+      <!-- ── CARD 1 · PORTFÓLIO ────────────────── -->
+      <article
+        class="portal"
+        data-cursor-text="VER"
+        tabindex="0"
+        aria-label="Portfólio — Projetos e Trabalhos"
+      >
+        <div class="portal__content">
+          <header class="portal__header">
+            <h2 class="portal__title">PORTFÓLIO</h2>
+            <p class="portal__sub">Vídeos 3D, design e projetos<br>que saem do comum.</p>
+          </header>
+
+          <div class="carousel" role="region" aria-label="Carrossel de projetos">
+            <div class="carousel__track">
+              <figure class="carousel__item">
+                <img src="assets/images/1.jpg" alt="Design 01" class="carousel__img" />
+              </figure>
+              <figure class="carousel__item">
+                <video class="carousel__video" autoplay loop muted playsinline>
+                  <source src="assets/video/canencavideoai.mp4" type="video/mp4" />
+                </video>
+              </figure>
+              <figure class="carousel__item">
+                <img src="assets/images/2.jpg" alt="Design 02" class="carousel__img" />
+              </figure>
+              <figure class="carousel__item">
+                <video class="carousel__video" autoplay loop muted playsinline>
+                  <source src="assets/video/reidecopasvideoai.mp4" type="video/mp4" />
+                </video>
+              </figure>
+              <figure class="carousel__item">
+                <img src="assets/images/folder%20design.jpg" alt="Folder Design" class="carousel__img" />
+              </figure>
+              <figure class="carousel__item">
+                <img src="assets/images/Hossy.jpg" alt="Hossy" class="carousel__img" />
+              </figure>
+              <figure class="carousel__item">
+                <video class="carousel__video" autoplay loop muted playsinline>
+                  <source src="assets/video/video.mp4" type="video/mp4" />
+                </video>
+              </figure>
+              <figure class="carousel__item">
+                <img src="assets/images/STORY%20INSTAGRAM.png" alt="Story Instagram" class="carousel__img" />
+              </figure>
+              <figure class="carousel__item">
+                <img src="assets/images/VENTRUS%20CAPA%20INFOPRODUTO.png" alt="Ventrus Infoproduto" class="carousel__img" />
+              </figure>
+            </div>
+            <div class="carousel__dots" aria-hidden="true">
+              <span class="carousel__dot carousel__dot--active"></span>
+              <span class="carousel__dot"></span>
+              <span class="carousel__dot"></span>
+              <span class="carousel__dot"></span>
+              <span class="carousel__dot"></span>
+              <span class="carousel__dot"></span>
+              <span class="carousel__dot"></span>
+              <span class="carousel__dot"></span>
+              <span class="carousel__dot"></span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── CARD 2 · FIREFLY 3D PACK ─────────── -->
+      <article
+        class="portal portal--firefly"
+        data-cursor-text="EXPLORAR"
+        tabindex="0"
+        aria-label="Firefly 3D Pack — Pack de Prompts AI Video"
+      >
+        <div class="portal__content">
+          <header class="portal__header">
+            <h2 class="portal__title">FIREFLY 3D PACK</h2>
+            <p class="portal__sub">+100 prompts prontos para gerar<br>vídeos 3D cinematográficos sites e imagens com IA.</p>
+            <span class="portal__tag">R$67 · Entrega imediata · PDF + TXT</span>
+          </header>
+
+          <!-- Produto em 3D -->
+          <div class="portal__product-3d" aria-hidden="true">
+            <div class="portal__product-scene">
+              <img src="assets/images/Firefly_Gemini%20Flash.png" alt="" class="portal__product-img" />
+              <div class="portal__product-shine"></div>
+            </div>
+          </div>
+
+          <a
+            href="https://gabrielpvpmoura.hotmart.host/master-prompting"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="portal__cta"
+            aria-label="Adquirir Master Prompting por R$67"
+          >ADQUIRIR</a>
+        </div>
+      </article>
+
+      <!-- ── CARD 3 · CONTRATAR ────────────────── -->
+      <article
+        class="portal portal--hire"
+        id="hire-portal"
+        data-cursor-text="ENVIAR"
+        tabindex="0"
+        role="button"
+        aria-label="Contratar — Solicitar orçamento"
+      >
+        <div class="portal__content">
+          <header class="portal__header">
+            <h2 class="portal__title">CONTRATAR</h2>
+            <p class="portal__sub">Landing pages, vídeos AI<br>e motion para sua marca.</p>
+            <span class="portal__tag">Resposta em até 24h</span>
+          </header>
+          <div class="hire__bottom">
+            <p class="hire__status" id="hire-status" aria-live="polite"></p>
+            <button id="hire-send-btn" class="hire__cta" aria-label="Enviar mensagem">
+              ENVIAR MENSAGEM
+            </button>
+          </div>
+        </div>
+      </article>
+
+    </div><!-- /.portals__grid -->
+  </section><!-- /#portals -->
+
+  <!-- ════════════════════════════════════════
+       PORTFOLIO — Flash de transição
+  ═════════════════════════════════════════ -->
+  <div id="pf-flash" aria-hidden="true"></div>
+
+  <!-- ════════════════════════════════════════
+       PORTFOLIO — Overlay fullscreen
+  ═════════════════════════════════════════ -->
+  <div id="portfolio-overlay" aria-modal="true" role="dialog" aria-label="Portfólio de Gabriel Moura">
+
+    <!-- Header -->
+    <header class="pf-header">
+      <button class="pf-back" id="pf-back" aria-label="Fechar portfólio e voltar">← VOLTAR</button>
+      <span class="pf-logo" aria-hidden="true">mourivs.mp4</span>
+      <span class="pf-category-label" id="pf-category-label">EDIÇÃO</span>
+    </header>
+
+    <!-- Tabs de categoria -->
+    <nav class="pf-tabs" role="tablist" aria-label="Categorias do portfólio">
+      <button class="pf-tab pf-tab--active" data-tab="edicao"   role="tab" aria-selected="true">EDIÇÃO</button>
+      <button class="pf-tab" data-tab="design"   role="tab" aria-selected="false">DESIGN</button>
+      <button class="pf-tab" data-tab="projetos" role="tab" aria-selected="false">PROJETOS</button>
+    </nav>
+
+    <!-- Grid de mídia (preenchido pelo portfolio.js) -->
+    <div class="pf-grid-wrap">
+      <div class="pf-grid" id="pf-grid" role="tabpanel"></div>
+    </div>
+
+  </div>
+
+  <!-- ════════════════════════════════════════
+       PORTFOLIO — Lightbox
+  ═════════════════════════════════════════ -->
+  <div id="pf-lightbox" aria-modal="true" role="dialog" aria-label="Mídia em destaque">
+    <button class="pf-lightbox-close" id="pf-lightbox-close" aria-label="Fechar mídia">✕</button>
+    <div class="pf-lightbox-media" id="pf-lightbox-media"></div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       FIREFLY — Overlay de produto
+  ═════════════════════════════════════════ -->
+  <div id="firefly-overlay" aria-modal="true" role="dialog" aria-label="Firefly 3D Pack — Produto">
+    <button class="ff-back" id="ff-back" aria-label="Fechar e voltar">← VOLTAR</button>
+
+    <div class="ff-inner">
+      <h2 class="ff-title">FIREFLY 3D PACK</h2>
+
+      <div class="ff-product-img-wrap" aria-hidden="true">
+        <img src="assets/images/Firefly_Gemini%20Flash.png" alt="" class="ff-product-img" />
+        <div class="ff-product-shine"></div>
+      </div>
+
+      <div class="ff-value-row" aria-label="O que está incluso">
+        <div class="ff-value-item">
+          <span class="ff-value-icon" aria-hidden="true">▤</span>
+          <span class="ff-value-label">30 Prompts</span>
+        </div>
+        <div class="ff-value-item">
+          <span class="ff-value-icon" aria-hidden="true">⊡</span>
+          <span class="ff-value-label">PDF + TXT</span>
+        </div>
+        <div class="ff-value-item">
+          <span class="ff-value-icon" aria-hidden="true">✦</span>
+          <span class="ff-value-label">Firefly Pro</span>
+        </div>
+      </div>
+
+      <p class="ff-desc">Prompts prontos para gerar vídeos 3D cinematográficos no Adobe Firefly. Cada prompt vem com estrutura explicada — não só o texto, mas o porquê funciona.</p>
+
+      <ul class="ff-categories" aria-label="Categorias">
+        <li>· Arquitetura e espaços</li>
+        <li>· Produtos e objetos</li>
+        <li>· Motion abstrato</li>
+        <li>· Retratos cinemáticos</li>
+        <li>· Natureza e ambientes</li>
+      </ul>
+
+      <p class="ff-proof">Gerados pelos mesmos prompts dos reels com 26 compartilhamentos orgânicos.</p>
+
+      <a
+        href="https://gabrielpvpmoura.hotmart.host/master-prompting"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="ff-cta"
+        id="ff-cta"
+        aria-label="Adquirir Firefly 3D Pack por R$67"
+      >ADQUIRIR POR R$67 →</a>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       CONTRATAR — Animação da carta (fullscreen)
+  ═════════════════════════════════════════ -->
+  <div id="hire-envelope-screen" aria-hidden="true">
+    <div class="henv-wrap" id="henv-wrap">
+      <div class="henv-scene">
+        <div class="henv-body" id="henv-body">
+          <div class="henv-flap"></div>
+        </div>
+        <div class="henv-letter" id="henv-letter">
+          <div class="henv-ticket">
+            <span class="henv-ticket-icon">💬</span>
+            <span class="henv-ticket-label">vamos conversar</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="henv-msg" id="henv-msg">Abrindo WhatsApp...</p>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       CONTRATAR — Qualificação de lead
+  ═════════════════════════════════════════ -->
+  <div id="hire-qualify" aria-modal="true" role="dialog" aria-label="Qualificação — O que você precisa?">
+    <div class="hq-inner">
+      <h2 class="hq-title">O que você precisa?</h2>
+      <div class="hq-options" role="group" aria-label="Escolha um serviço">
+
+        <button class="hq-option" data-service="Vídeo AI" aria-label="Vídeo AI — Reels, motion e vídeos 3D com IA">
+          <span class="hq-option-icon" aria-hidden="true">🎬</span>
+          <span class="hq-option-name">VÍDEO AI</span>
+          <span class="hq-option-desc">Reels, motion e vídeos 3D com IA</span>
+        </button>
+
+        <button class="hq-option" data-service="Site / Landing Page" aria-label="Site / Landing Page — Desenvolvimento web profissional">
+          <span class="hq-option-icon" aria-hidden="true">🌐</span>
+          <span class="hq-option-name">SITE / LANDING PAGE</span>
+          <span class="hq-option-desc">Desenvolvimento web profissional</span>
+        </button>
+
+        <button class="hq-option" data-service="Pacote Completo (Vídeo + Site)" aria-label="Pacote Completo — Vídeo e site para sua marca">
+          <span class="hq-option-icon" aria-hidden="true">📦</span>
+          <span class="hq-option-name">PACOTE COMPLETO</span>
+          <span class="hq-option-desc">Vídeo + site para sua marca</span>
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+  <script src="portfolio.js"></script>
+</body>
+</html>

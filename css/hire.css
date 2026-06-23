@@ -1,0 +1,197 @@
+.hire {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xl) var(--space-lg);
+  scroll-snap-align: start;
+  overflow: hidden;
+}
+
+.hire__inner {
+  width: 100%;
+  max-width: var(--max-width);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+  transition: filter var(--duration-slow) var(--ease-in-expo),
+              opacity var(--duration-slow) var(--ease-in-expo);
+}
+
+/* estado blur ao clicar */
+.hire__inner.hire__inner--sending {
+  filter: blur(12px);
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+.hire__eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-fg-dim);
+}
+
+.hire__heading {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--color-fg);
+}
+
+.hire__body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 300;
+  color: var(--color-fg-dim);
+  line-height: 1.7;
+}
+
+/* ── Botão ── */
+.hire__btn {
+  margin-top: var(--space-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 14px 28px;
+  border: 1px solid rgba(245, 245, 245, 0.2);
+  border-radius: 100px;
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 500;
+  color: var(--color-fg);
+  background: transparent;
+  letter-spacing: 0.02em;
+  transition: background var(--duration-base) var(--ease-out-expo),
+              border-color var(--duration-base) var(--ease-out-expo),
+              transform var(--duration-base) var(--ease-spring);
+  cursor: none;
+}
+
+.hire__btn:hover {
+  background: rgba(245, 245, 245, 0.06);
+  border-color: rgba(245, 245, 245, 0.4);
+  transform: translateY(-2px);
+}
+
+.hire__btn:active {
+  transform: translateY(0);
+}
+
+.hire__btn-icon {
+  font-size: 1.1em;
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+
+.hire__btn:hover .hire__btn-icon {
+  transform: rotate(-12deg);
+}
+
+/* ── Envelope animado ── */
+.hire__envelope {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+}
+
+.hire__envelope.hire__envelope--active {
+  pointer-events: none;
+}
+
+.hire__envelope-body {
+  position: relative;
+  width: 200px;
+  height: 140px;
+  border: 1px solid rgba(245, 245, 245, 0.3);
+  border-radius: var(--radius-md);
+  background: rgba(8, 8, 8, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: scale(0.7);
+  transition: transform 0.5s var(--ease-spring),
+              opacity 0.5s var(--ease-out-expo);
+}
+
+.hire__envelope.hire__envelope--active .hire__envelope-body {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.hire__envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60%;
+  border-bottom: 1px solid rgba(245, 245, 245, 0.15);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: rgba(245, 245, 245, 0.04);
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  transition: transform 0.4s var(--ease-out-expo) 0.1s;
+}
+
+.hire__envelope.hire__envelope--open .hire__envelope-flap {
+  transform: rotateX(180deg);
+}
+
+.hire__envelope-letter {
+  width: 60%;
+  height: 50%;
+  background: linear-gradient(to bottom, #F5F5F5, #d0d0d0);
+  border-radius: 2px;
+  transform: translateY(0);
+  transition: transform 0.5s var(--ease-spring) 0.3s;
+}
+
+.hire__envelope.hire__envelope--open .hire__envelope-letter {
+  transform: translateY(-40px);
+}
+
+/* animação de saída (carta indo para a direita) */
+.hire__envelope.hire__envelope--exit .hire__envelope-body {
+  transform: translateX(120vw) scale(0.8);
+  opacity: 0;
+  transition: transform 0.7s var(--ease-in-expo),
+              opacity 0.5s var(--ease-in-expo) 0.2s;
+}
+
+/* ── Footer ── */
+.hire__footer {
+  position: absolute;
+  bottom: var(--space-lg);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  color: var(--color-fg-muted);
+  letter-spacing: 0.05em;
+}
+
+/* ── Animação de entrada da seção ── */
+.hire__eyebrow,
+.hire__heading,
+.hire__body,
+.hire__btn {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity var(--duration-slow) var(--ease-out-expo),
+              transform var(--duration-slow) var(--ease-out-expo);
+}
+
+.hire--visible .hire__eyebrow  { opacity: 1; transform: none; transition-delay: 0ms;   }
+.hire--visible .hire__heading  { opacity: 1; transform: none; transition-delay: 80ms;  }
+.hire--visible .hire__body     { opacity: 1; transform: none; transition-delay: 160ms; }
+.hire--visible .hire__btn      { opacity: 1; transform: none; transition-delay: 240ms; }

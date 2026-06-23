@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfólio — Teste Isolado</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Reset mínimo ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      background: #080808;
+      color: #F5F5F5;
+      font-family: 'Inter', sans-serif;
+      overflow: hidden;
+      cursor: default;
+    }
+    a, button { cursor: pointer; }
+    img, video { display: block; max-width: 100%; }
+    button { background: none; border: none; font: inherit; color: inherit; }
+    ul, ol { list-style: none; }
+
+    /* ── CSS vars necessárias ── */
+    :root {
+      --bg:      #080808;
+      --surface: #111111;
+      --fg:      #F5F5F5;
+      --fg-dim:  #888888;
+      --accent:  #FFFFFF;
+      --ease:    cubic-bezier(0.76, 0, 0.24, 1);
+      --dur:     0.6s;
+      --font-d:  'Space Grotesk', sans-serif;
+      --font-b:  'Inter', sans-serif;
+    }
+
+    /* ── Fundo de referência visual para teste ── */
+    .test-bg {
+      position: fixed;
+      inset: 0;
+      background: #080808;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      color: #2a2a2a;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    /* ── Botão de teste para abrir overlay ── */
+    .test-open-btn {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+      padding: 10px 28px;
+      border: 1px solid rgba(245,245,245,0.2);
+      border-radius: 4px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: #F5F5F5;
+      background: none;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .test-open-btn:hover { border-color: rgba(245,245,245,0.6); }
+  </style>
+
+  <link rel="stylesheet" href="portfolio.css" />
+</head>
+<body>
+
+  <!-- Fundo simulado (representa o site por trás do overlay) -->
+  <div class="test-bg">
+    <span>[ mourivs.mp4 — fundo simulado para teste ]</span>
+  </div>
+
+  <!-- Botão para abrir o portfólio manualmente nesta página de teste -->
+  <button class="test-open-btn" id="test-open">ABRIR PORTFÓLIO</button>
+
+  <!-- ════════════════════════════════════════
+       PORTFOLIO — Flash de transição
+  ═════════════════════════════════════════ -->
+  <div id="pf-flash" aria-hidden="true"></div>
+
+  <!-- ════════════════════════════════════════
+       PORTFOLIO — Overlay fullscreen
+  ═════════════════════════════════════════ -->
+  <div id="portfolio-overlay" aria-modal="true" role="dialog" aria-label="Portfólio de Gabriel Moura">
+
+    <header class="pf-header">
+      <button class="pf-back" id="pf-back" aria-label="Fechar portfólio">← VOLTAR</button>
+      <span class="pf-logo" aria-hidden="true">mourivs.mp4</span>
+      <span class="pf-category-label" id="pf-category-label">AI VIDEO</span>
+    </header>
+
+    <nav class="pf-tabs" role="tablist" aria-label="Categorias do portfólio">
+      <button class="pf-tab pf-tab--active" data-tab="ai-video"  role="tab" aria-selected="true">AI VIDEO</button>
+      <button class="pf-tab" data-tab="edicao"   role="tab" aria-selected="false">EDIÇÃO</button>
+      <button class="pf-tab" data-tab="design"   role="tab" aria-selected="false">DESIGN</button>
+      <button class="pf-tab" data-tab="projetos" role="tab" aria-selected="false">PROJETOS</button>
+    </nav>
+
+    <div class="pf-grid-wrap">
+      <div class="pf-grid" id="pf-grid" role="tabpanel"></div>
+    </div>
+
+  </div>
+
+  <!-- ════════════════════════════════════════
+       PORTFOLIO — Lightbox
+  ═════════════════════════════════════════ -->
+  <div id="pf-lightbox" aria-modal="true" role="dialog" aria-label="Mídia em destaque">
+    <button class="pf-lightbox-close" id="pf-lightbox-close" aria-label="Fechar mídia">✕</button>
+    <div class="pf-lightbox-media" id="pf-lightbox-media"></div>
+  </div>
+
+  <script src="portfolio.js"></script>
+  <script>
+    /* Neste HTML de teste, #entrance e #portals não existem.
+       Abrimos o overlay diretamente sem o efeito de zoom. */
+    document.getElementById('test-open').addEventListener('click', () => {
+      PortfolioOverlay.open();
+    });
+
+    /* Abre automaticamente ao carregar para facilitar o teste */
+    window.addEventListener('load', () => {
+      setTimeout(() => PortfolioOverlay.open(), 300);
+    });
+  </script>
+</body>
+</html>
